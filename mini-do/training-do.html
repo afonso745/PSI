@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoStore - Loja Sustentável com produtos ecológicos e reutilizáveis">
+  <title>EcoStore — Loja Sustentável</title>
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #0f172a;
+      --card-light: #ffffff;
+      --card-dark: #1e293b;
+      --text-light: #1e293b;
+      --text-dark: #f1f5f9;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-light: #a7f3d0;
+      --muted-light: #64748b;
+      --muted-dark: #94a3b8;
+      --border-light: #e2e8f0;
+      --border-dark: #334155;
+      --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-dark: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+      --font: 'Inter', system-ui, sans-serif;
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      line-height: 1.6;
+      transition: var(--transition);
+    }
+
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* Header */
+    header {
+      background-color: var(--accent);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    body.dark header {
+      box-shadow: var(--shadow-dark);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .logo-icon {
+      font-size: 1.75rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: white;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .toggle-mode {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .toggle-mode:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Main content */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      
+      header {
+        padding: 1rem;
+      }
+      
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-controls {
+        margin-left: auto;
+      }
+      
+      .logo h1 {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-light);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-light);
+      transition: var(--transition);
+    }
+
+    body.dark .card {
+      background: var(--card-dark);
+      box-shadow: var(--shadow-dark);
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Carousel */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: white;
+      position: relative;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      border-radius: var(--radius);
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem;
+      width: 100%;
+    }
+
+    .slide-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-description {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 1rem;
+    }
+
+    .carousel-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(5px);
+    }
+
+    .carousel-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    body.dark .dot {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    /* Products */
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark .product {
+      border-color: var(--border-dark);
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-light);
+    }
+
+    body.dark .product:hover {
+      box-shadow: var(--shadow-dark);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+    }
+
+    .product-name {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      flex-grow: 1;
+    }
+
+    .product-price {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      padding: 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin-top: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    body.dark .quiz-option {
+      border-color: var(--border-dark);
+    }
+
+    .quiz-option:hover {
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    body.dark .quiz-option:hover {
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+    }
+
+    .quiz-feedback.correct {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--accent);
+    }
+
+    .quiz-feedback.wrong {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    input, textarea {
+      padding: 0.75rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      font-family: inherit;
+      transition: var(--transition);
+      background: var(--card-light);
+      color: var(--text-light);
+    }
+
+    body.dark input, body.dark textarea {
+      border-color: var(--border-dark);
+      background: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .captcha-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .captcha-display {
+      background: var(--bg-light);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      letter-spacing: 2px;
+      user-select: none;
+      border: 1px solid var(--border-light);
+    }
+
+    body.dark .captcha-display {
+      background: var(--bg-dark);
+      border-color: var(--border-dark);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted-light);
+      font-size: 0.875rem;
+      margin-top: 3rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    body.dark footer {
+      color: var(--muted-dark);
+      border-color: var(--border-dark);
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      background: var(--card-light);
+      box-shadow: var(--shadow-dark);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark .cart-modal {
+      background: var(--card-dark);
+    }
+
+    .cart-modal.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: between;
+      align-items: center;
+    }
+
+    body.dark .cart-header {
+      border-color: var(--border-dark);
+    }
+
+    .cart-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted-light);
+    }
+
+    .cart-content {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    body.dark .cart-item {
+      border-color: var(--border-dark);
+    }
+
+    .cart-item-img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .cart-item-price {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .quantity-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    body.dark .quantity-btn {
+      border-color: var(--border-dark);
+    }
+
+    .cart-item-quantity {
+      margin: 0 0.5rem;
+      font-weight: 500;
+    }
+
+    .remove-item {
+      color: #ef4444;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    body.dark .cart-footer {
+      border-color: var(--border-dark);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted-light);
+    }
+
+    body.dark .empty-cart {
+      color: var(--muted-dark);
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-icon">🌱</span>
+      <h1>EcoStore</h1>
+    </div>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-controls">
+      <button id="mode-toggle" class="toggle-mode">
+        <span id="mode-icon">🌞</span>
+        <span id="mode-text">Modo Claro</span>
+      </button>
+      <div class="cart-icon" id="cart-icon">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="card">
+        <div class="section-title">
+          <span>⭐</span>
+          Destaques
+        </div>
+
+        <div class="carousel-container">
+          <div class="carousel" id="carousel">
+            <div class="slide" style="background-image:url('image/produtos.jpg')">
+              <div class="slide-content">
+                <h2 class="slide-title">Produtos Naturais</h2>
+                <p class="slide-description">Itens feitos com ingredientes 100% naturais e sustentáveis</p>
+              </div>
+            </div>
+            <div class="slide" style="background-image:url('image/sustentabilidade.jpg')">
+              <div class="slide-content">
+                <h2 class="slide-title">Sustentabilidade</h2>
+                <p class="slide-description">Comprometidos com um futuro mais verde e consciente</p>
+              </div>
+            </div>
+            <div class="slide" style="background-image:url('image/bemestar.jpg')">
+              <div class="slide-content">
+                <h2 class="slide-title">Bem-estar</h2>
+                <p class="slide-description">Produtos que cuidam de você e do planeta</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prev">❮</button>
+            <button class="carousel-btn" id="next">❯</button>
+          </div>
+        </div>
+        <div class="carousel-dots" id="dots"></div>
+      </div>
+
+      <div class="card" id="produtos">
+        <div class="section-title">
+          <span>🛍️</span>
+          Nossos Produtos
+        </div>
+        <div class="product-list" id="product-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🧠</span>
+          Quiz: Sustentabilidade
+        </div>
+        <div id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <button class="btn" id="quiz-submit">Responder</button>
+        <div id="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card" id="sobre">
+        <div class="section-title">
+          <span>ℹ️</span>
+          Sobre nós
+        </div>
+        <p>Na EcoStore acreditamos em um consumo consciente e sustentável. Nossos produtos são selecionados para promover bem-estar e respeito ao meio ambiente.</p>
+        <p style="margin-top: 1rem;">Trabalhamos com fornecedores locais e utilizamos embalagens recicláveis em todas as nossas entregas.</p>
+      </div>
+
+      <div class="card" id="contato">
+        <div class="section-title">
+          <span>📞</span>
+          Contato
+        </div>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="Seu e-mail" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensagem</label>
+            <textarea id="message" placeholder="Sua mensagem" rows="4" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Verificação</label>
+            <div class="captcha-container">
+              <input type="text" id="captcha-input" placeholder="Digite o código" required>
+              <div id="captcha" class="captcha-display"></div>
+              <button type="button" id="refresh-captcha" class="btn" style="padding: 0.5rem">↻</button>
+            </div>
+          </div>
+          <button class="btn" type="submit">Enviar Mensagem</button>
+          <div id="contact-feedback"></div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-modal" id="cart-modal">
+    <div class="cart-header">
+      <h3 class="cart-title">Seu Carrinho</h3>
+      <button class="close-cart" id="close-cart">×</button>
+    </div>
+    <div class="cart-content">
+      <div class="cart-items" id="cart-items">
+        <!-- Cart items will be added here dynamically -->
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">€ 0.00</span>
+      </div>
+      <button class="btn" id="checkout-btn" style="width: 100%;">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>EcoStore © 2025 — Loja sustentável com produtos ecológicos, reutilizáveis e de baixo impacto ambiental.</p>
+    <p style="margin-top: 0.5rem;">Feito com ♥ para um planeta mais verde</p>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const toggleBtn = document.getElementById('mode-toggle');
+    const modeIcon = document.getElementById('mode-icon');
+    const modeText = document.getElementById('mode-text');
+    
+    // Check for saved theme or prefered scheme
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = localStorage.getItem('theme');
+    
+    if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+      document.body.classList.add('dark');
+      modeIcon.textContent = '🌙';
+      modeText.textContent = 'Modo Escuro';
+    } else {
+      modeIcon.textContent = '🌞';
+      modeText.textContent = 'Modo Claro';
+    }
+    
+    toggleBtn.onclick = () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      modeIcon.textContent = isDark ? '🌙' : '🌞';
+      modeText.textContent = isDark ? 'Modo Escuro' : 'Modo Claro';
+    };
+
+    // Products data - usando imagens locais
+    const products = [
+      { id: 1, name: 'Garrafa Reutilizável', price: 12.90, img: 'image/garrafa.jpg', description: 'Garrafa térmica de aço inoxidável, mantém a temperatura por horas.' },
+      { id: 2, name: 'Sacola Ecológica', price: 6.90, img: 'image/sacola.jpg', description: 'Sacola de algodão orgânico, resistente e reutilizável.' },
+      { id: 3, name: 'Canudo de Bambu', price: 4.50, img: 'image/canudo.jpg', description: 'Pacote com 4 canudos de bambu natural e escova de limpeza.' },
+      { id: 4, name: 'Sabonete Natural', price: 5.90, img: 'image/sabonete.jpg', description: 'Sabonete artesanal com ingredientes naturais e essências orgânicas.' },
+      { id: 5, name: 'Escova de Dentes de Bambu', price: 8.50, img: 'image/escova.jpg', description: 'Escova de dentes com cabo de bambu e cerdas biodegradáveis.' },
+      { id: 6, name: 'Copo Retrátil Reutilizável', price: 15.90, img: 'image/copo.jpg', description: 'Copo retrátil de silicone, ideal para levar na bolsa ou mochila.' }
+    ];
+
+    // Render products
+    function renderProducts() {
+      const list = document.getElementById('product-list');
+      list.innerHTML = '';
+      
+      products.forEach(product => {
+        const div = document.createElement('div');
+        div.className = 'product';
+        div.innerHTML = `
+          <img src="${product.img}" alt="${product.name}" class="product-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik04MCA3NUgxMjBNNzUgODBWNzBNODUgODBWNzBNMTAwIDc1SDEyME0xMDUgODBWNzBNMTE1IDgwVjcwTTY1IDY1SDEzNU02NSA4NUgxMzUiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjEwMCIgeT0iMTA1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRBM0I4IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwiPkltYWdlbSBuw6NvIGVuY29udHJhZGE8L3RleHQ+Cjwvc3ZnPg=='">
+          <h3 class="product-name">${product.name}</h3>
+          <p class="product-price">€ ${product.price.toFixed(2)}</p>
+          <button class="btn add-to-cart" data-id="${product.id}">
+            <span>🛒</span> Adicionar
+          </button>
+        `;
+        list.appendChild(div);
+      });
+      
+      // Add event listeners to "Add to cart" buttons
+      document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const productId = parseInt(e.target.closest('.add-to-cart').dataset.id);
+          addToCart(productId);
+        });
+      });
+    }
+
+    // Cart functionality
+    let cart = [];
+    const cartIcon = document.getElementById('cart-icon');
+    const cartCount = document.getElementById('cart-count');
+    const cartModal = document.getElementById('cart-modal');
+    const overlay = document.getElementById('overlay');
+    const closeCart = document.getElementById('close-cart');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotalPrice = document.getElementById('cart-total-price');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    // Open cart
+    cartIcon.addEventListener('click', () => {
+      cartModal.classList.add('open');
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close cart
+    closeCart.addEventListener('click', closeCartModal);
+    overlay.addEventListener('click', closeCartModal);
+
+    function closeCartModal() {
+      cartModal.classList.remove('open');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Add to cart
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existingItem = cart.find(item => item.id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          img: product.img,
+          quantity: 1
+        });
+      }
+      
+      updateCart();
+      showAddToCartFeedback(product.name);
+    }
+
+    // Update cart
+    function updateCart() {
+      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<div class="empty-cart">Seu carrinho está vazio</div>';
+        cartTotalPrice.textContent = '€ 0.00';
+        checkoutBtn.disabled = true;
+        return;
+      }
+      
+      checkoutBtn.disabled = false;
+      
+      cartItems.innerHTML = '';
+      let total = 0;
+      
+      cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        const cartItem = document.createElement('div');
+        cartItem.className = 'cart-item';
+        cartItem.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="cart-item-img" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0zMiA0MEg0OE0zNiA0NFYzNk00MCA0NFYzNk00NCA0NFYzNk0yNiAzNkg1NE0yNiA0OEg1NCIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNDAiIHk9IjY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTRBM0I4IiBmb250LXNpemU9IjEwIiBmb250LWZhbWlseT0iQXJpYWwiPkltYWdlbTwvdGV4dD4KPC9zdmc+''">
+          <div class="cart-item-details">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">€ ${item.price.toFixed(2)}</div>
+            <div class="cart-item-actions">
+              <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+              <span class="cart-item-quantity">${item.quantity}</span>
+              <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+              <button class="remove-item" data-id="${item.id}">🗑️</button>
+            </div>
+          </div>
+        `;
+        cartItems.appendChild(cartItem);
+      });
+      
+      cartTotalPrice.textContent = `€ ${total.toFixed(2)}`;
+      
+      // Add event listeners to cart item buttons
+      document.querySelectorAll('.decrease-quantity').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const id = parseInt(e.target.dataset.id);
+          decreaseQuantity(id);
+        });
+      });
+      
+      document.querySelectorAll('.increase-quantity').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const id = parseInt(e.target.dataset.id);
+          increaseQuantity(id);
+        });
+      });
+      
+      document.querySelectorAll('.remove-item').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const id = parseInt(e.target.dataset.id);
+          removeFromCart(id);
+        });
+      });
+    }
+
+    // Cart item actions
+    function decreaseQuantity(productId) {
+      const item = cart.find(item => item.id === productId);
+      if (item.quantity > 1) {
+        item.quantity -= 1;
+      } else {
+        removeFromCart(productId);
+        return;
+      }
+      updateCart();
+    }
+
+    function increaseQuantity(productId) {
+      const item = cart.find(item => item.id === productId);
+      item.quantity += 1;
+      updateCart();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCart();
+    }
+
+    // Checkout
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      
+      alert('Obrigado pela sua compra!');
+      cart = [];
+      updateCart();
+      closeCartModal();
+    });
+
+    // Add to cart feedback
+    function showAddToCartFeedback(productName) {
+      const feedback = document.createElement('div');
+      feedback.textContent = `${productName} adicionado ao carrinho!`;
+      feedback.style.cssText = `
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--accent);
+        color: white;
+        padding: 12px 20px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-light);
+        z-index: 1000;
+        font-weight: 500;
+        transition: transform 0.3s ease;
+        transform: translateY(100px);
+      `;
+      
+      document.body.appendChild(feedback);
+      
+      setTimeout(() => {
+        feedback.style.transform = 'translateY(0)';
+      }, 10);
+      
+      setTimeout(() => {
+        feedback.style.transform = 'translateY(100px)';
+        setTimeout(() => {
+          document.body.removeChild(feedback);
+        }, 300);
+      }, 3000);
+    }
+
+    // Carousel functionality
+    let currentSlide = 0;
+    const slidesEl = document.getElementById('carousel');
+    const slides = slidesEl.children;
+    const totalSlides = slides.length;
+    const dotsEl = document.getElementById('dots');
+
+    function buildDots() {
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        if (i === currentSlide) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsEl.appendChild(dot);
+      }
+    }
+
+    function updateDots() {
+      Array.from(dotsEl.children).forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function goToSlide(n) {
+      currentSlide = n;
+      slidesEl.style.transform = `translateX(${-currentSlide * 100}%)`;
+      updateDots();
+    }
+
+    document.getElementById('prev').addEventListener('click', () => {
+      goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+    });
+
+    document.getElementById('next').addEventListener('click', () => {
+      goToSlide((currentSlide + 1) % totalSlides);
+    });
+
+    // Auto-advance carousel
+    let carouselInterval = setInterval(() => {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }, 5000);
+
+    // Pause carousel on hover
+    const carouselContainer = document.querySelector('.carousel-container');
+    carouselContainer.addEventListener('mouseenter', () => {
+      clearInterval(carouselInterval);
+    });
+    
+    carouselContainer.addEventListener('mouseleave', () => {
+      carouselInterval = setInterval(() => {
+        goToSlide((currentSlide + 1) % totalSlides);
+      }, 5000);
+    });
+
+    // Quiz functionality
+    const quiz = {
+      question: 'Qual atitude mais ajuda o meio ambiente?',
+      options: [
+        { id: 'a', text: 'Usar produtos reutilizáveis' },
+        { id: 'b', text: 'Usar copos descartáveis diariamente' },
+        { id: 'c', text: 'Ignorar a reciclagem' }
+      ],
+      answer: 'a'
+    };
+
+    function renderQuiz() {
+      document.getElementById('quiz-question').textContent = quiz.question;
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = '';
+      
+      quiz.options.forEach(option => {
+        const div = document.createElement('div');
+        div.className = 'quiz-option';
+        div.dataset.id = option.id;
+        div.textContent = option.text;
+        div.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-option').forEach(opt => {
+            opt.classList.remove('selected');
+          });
+          div.classList.add('selected');
+          selectedOption = option.id;
+        });
+        optionsEl.appendChild(div);
+      });
+    }
+
+    let selectedOption = null;
+    const quizSubmit = document.getElementById('quiz-submit');
+    const quizFeedback = document.getElementById('quiz-feedback');
+
+    quizSubmit.addEventListener('click', () => {
+      if (!selectedOption) {
+        quizFeedback.textContent = 'Por favor, escolha uma opção.';
+        quizFeedback.className = 'quiz-feedback wrong';
+        return;
+      }
+      
+      const isCorrect = selectedOption === quiz.answer;
+      quizFeedback.textContent = isCorrect 
+        ? 'Correto! 🌱 Produtos reutilizáveis reduzem significativamente o lixo plástico.' 
+        : 'Ops, não é essa a melhor opção. Tente novamente!';
+      quizFeedback.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+      
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+        if (opt.dataset.id === quiz.answer) {
+          opt.classList.add('correct');
+        } else if (opt.dataset.id === selectedOption && !isCorrect) {
+          opt.classList.add('wrong');
+        }
+      });
+    });
+
+    // Contact form functionality
+    function generateCaptcha() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let captcha = '';
+      for (let i = 0; i < 5; i++) {
+        captcha += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return captcha;
+    }
+
+    let captchaValue = generateCaptcha();
+    const captchaEl = document.getElementById('captcha');
+    captchaEl.textContent = captchaValue;
+
+    document.getElementById('refresh-captcha').addEventListener('click', () => {
+      captchaValue = generateCaptcha();
+      captchaEl.textContent = captchaValue;
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const captchaInput = document.getElementById('captcha-input').value.trim().toUpperCase();
+      const feedbackEl = document.getElementById('contact-feedback');
+      
+      if (captchaInput !== captchaValue) {
+        feedbackEl.textContent = 'Código de verificação incorreto. Tente novamente.';
+        feedbackEl.style.color = '#ef4444';
+        captchaValue = generateCaptcha();
+        captchaEl.textContent = captchaValue;
+        return;
+      }
+      
+      feedbackEl.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
+      feedbackEl.style.color = 'var(--accent)';
+      e.target.reset();
+      captchaValue = generateCaptcha();
+      captchaEl.textContent = captchaValue;
+    });
+
+    // Initialize the page
+    function init() {
+      renderProducts();
+      buildDots();
+      renderQuiz();
+      updateCart();
+    }
+
+    init();
+  </script>
+</body>
+</html>
